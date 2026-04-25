@@ -1,0 +1,28 @@
+import { Ionicons } from "@expo/vector-icons";
+import { createElement } from "react";
+
+import SelectionModal, {
+  SelectionModalProps,
+} from "../components/Modals/SelectionModal";
+import { useModalStore } from "../stores/modal-store";
+export type SelectionVariant = "primary" | "secondary" | "danger";
+export interface SelectionOptions {
+  text: string;
+  onPress: () => void;
+  icon?: keyof typeof Ionicons.glyphMap;
+  variant?: SelectionVariant;
+}
+
+export const useAppModal = () => {
+  const { open, close } = useModalStore();
+
+  const showSelection = (config: {
+    title: string;
+    message?: string;
+    options: SelectionOptions[];
+  }) => {
+    open(createElement(SelectionModal, { ...config } as SelectionModalProps));
+  };
+
+  return { showSelection };
+};
