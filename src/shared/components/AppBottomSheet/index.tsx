@@ -28,7 +28,6 @@ export const AppBottomSheet = () => {
 
   const handleSheetChanges = useCallback(
     (index: number) => {
-      console.log("index: " + index);
       if (index === -1) {
         close();
       }

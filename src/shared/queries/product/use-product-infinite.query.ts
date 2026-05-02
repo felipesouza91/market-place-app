@@ -7,7 +7,7 @@ interface ProductsInfinityQueryParams {
   filters?: FilterState;
 }
 
-export const useProductInfinityQuery = ({
+export const useProductInfiniteQuery = ({
   filters,
 }: ProductsInfinityQueryParams = {}) => {
   const {

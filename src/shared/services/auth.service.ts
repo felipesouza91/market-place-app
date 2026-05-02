@@ -1,11 +1,11 @@
-import { getBaseUrl, makertPlaceApiClient } from "../api/market-place";
+import { getBaseUrl, marketPlaceApiClient } from "../api/market-place";
 import { AuthResponse } from "../interfaces/http/auth-response";
 import { LoginHttpParam } from "../interfaces/http/login";
 import { RegisterHttpParam } from "../interfaces/http/register";
 import { UploadAvatarResponse } from "../interfaces/http/upload-avatar";
 
 export const register = async (params: RegisterHttpParam) => {
-  const response = await makertPlaceApiClient.post<AuthResponse>(
+  const response = await marketPlaceApiClient.post<AuthResponse>(
     "/auth/register",
     params,
   );
@@ -13,7 +13,7 @@ export const register = async (params: RegisterHttpParam) => {
 };
 
 export const login = async (userData: LoginHttpParam) => {
-  const { data } = await makertPlaceApiClient.post<AuthResponse>(
+  const { data } = await marketPlaceApiClient.post<AuthResponse>(
     "/auth/login",
     userData,
   );
@@ -27,7 +27,7 @@ export const uploadAvatar = async (avatarUri: string) => {
     type: "image/jpeg",
     name: "avatar.jpeg",
   } as unknown as Blob);
-  const { data } = await makertPlaceApiClient.post<UploadAvatarResponse>(
+  const { data } = await marketPlaceApiClient.post<UploadAvatarResponse>(
     "/user/avatar",
     formData,
     { headers: { "Content-Type": "multipart/form-data" } },

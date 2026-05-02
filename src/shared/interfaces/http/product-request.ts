@@ -1,4 +1,4 @@
-export interface GetProductPaginationRequest {
+export interface PaginationRequest {
   page: number;
   perPage: number;
 }
@@ -17,7 +17,7 @@ export interface GetProductSortRequest {
 }
 
 export interface GetProductRequest {
-  pagination?: GetProductPaginationRequest;
+  pagination?: PaginationRequest;
   filters?: GetProductFilterRequest;
   sort?: GetProductSortRequest;
 }
@@ -25,4 +25,9 @@ export interface GetProductRequest {
 export interface ProductCategoryResponse {
   id: number;
   name: string;
+}
+
+export interface ProductCommentsFilter {
+  productId: number;
+  pagination?: PaginationRequest;
 }

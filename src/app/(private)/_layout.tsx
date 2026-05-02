@@ -14,6 +14,7 @@ const PrivateLayout: React.FC = () => {
     <>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="product/[id]" />
       </Stack>
       <AppBottomSheet />
     </>

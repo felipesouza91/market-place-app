@@ -1,5 +1,5 @@
 import { useDebounce } from "@/shared/hooks/useDebounde";
-import { useProductInfinityQuery } from "@/shared/queries/product/use-product-infinite.query";
+import { useProductInfiniteQuery } from "@/shared/queries/product/use-product-infinite.query";
 import { useFilterStore } from "@/shared/stores/use-filter-store";
 import { useState } from "react";
 
@@ -16,7 +16,7 @@ export const useHomeViewModel = () => {
     isLoading,
     isRefetching,
     refetch,
-  } = useProductInfinityQuery({
+  } = useProductInfiniteQuery({
     filters: { ...appliedFilter, searchText: currentSearchText },
   });
   const handleLoadMore = () => {

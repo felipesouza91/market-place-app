@@ -106,4 +106,4 @@ export class MarketPlaceApiClient {
   }
 }
 
-export const makertPlaceApiClient = new MarketPlaceApiClient().getInstance();
+export const marketPlaceApiClient = new MarketPlaceApiClient().getInstance();

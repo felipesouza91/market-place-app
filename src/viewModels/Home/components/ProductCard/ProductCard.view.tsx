@@ -1,6 +1,7 @@
 import AppPriceText from "@/shared/components/AppPriceText";
 import { colors } from "@/styles/colors";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import { useProductCardViewModel } from "./useProductCard.viewModel";
@@ -11,7 +12,10 @@ const ProductCardView: React.FC<ReturnType<typeof useProductCardViewModel>> = ({
   formartRating,
 }) => {
   return (
-    <TouchableOpacity className="w-[48%] my-1 rounded-xl shadow-sm overflow-hidden h-[157px] p-1 bg-white mb-2">
+    <TouchableOpacity
+      onPress={() => router.push(`/(private)/product/${product.id}`)}
+      className="w-[48%] my-1 rounded-xl shadow-sm overflow-hidden h-[157px] p-1 bg-white mb-2"
+    >
       <View>
         <Image
           source={{ uri: product.photo }}
