@@ -32,9 +32,7 @@ const AddToCardSuccessModal: React.FC<AddToCardSuccessModalParams> = ({
         seu carrinho com sucesso
       </Text>
       <View className="gap-3">
-        <AppButton leftIcon="cart" onPress={onGoToCart}>
-          Ver carrinho
-        </AppButton>
+        <AppButton onPress={onGoToCart}>Ver carrinho</AppButton>
         <AppButton variant="outlined" onPress={onContinueShopping}>
           Continuar comprando
         </AppButton>
