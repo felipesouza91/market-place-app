@@ -1,5 +1,5 @@
 import AppButton from "@/shared/components/AppButton";
-import AppInput from "@/shared/components/AppInput";
+import AppInputController from "@/shared/components/AppInputController";
 import { colors } from "@/styles/colors";
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
@@ -8,7 +8,13 @@ import { useAddCardBottomSheet } from "./useAddCardBottomSheet.viewModel";
 
 const AddCardBottomSheetView: React.FC<
   ReturnType<typeof useAddCardBottomSheet>
-> = ({}) => {
+> = ({
+  control,
+  expirationDateMask,
+  cardNumberMask,
+  handleCreateCreditCart,
+  formErrors,
+}) => {
   return (
     <ScrollView className="flex-1">
       <View className="p-8">
@@ -21,28 +27,48 @@ const AddCardBottomSheetView: React.FC<
           </TouchableOpacity>
         </View>
         <View className="mt-6 gap-4">
-          <AppInput
+          <AppInputController
+            control={control}
+            name="titularName"
             leftIcon="person-outline"
             label="NOME DO TITULAR"
             placeholder="Nome completo"
+            errors={formErrors.titularName}
+          />
+          <AppInputController
+            control={control}
+            name="number"
+            leftIcon="person-outline"
+            label="NÚMERO"
+            placeholder="Número do cartão"
+            mask={cardNumberMask}
+            maxLength={19}
+            errors={formErrors.number}
           />
           <View className="flex-row gap-2">
             <View className="flex-1">
-              <AppInput
+              <AppInputController
+                control={control}
+                name="expirationDate"
                 leftIcon="calendar-outline"
                 label="VENCIMENTO"
                 placeholder="MM/AA"
                 keyboardType="numeric"
                 maxLength={5}
+                mask={expirationDateMask}
+                errors={formErrors.expirationDate}
               />
             </View>
             <View className="flex-1">
-              <AppInput
+              <AppInputController
+                control={control}
+                name="cvv"
                 leftIcon="lock-closed-outline"
                 label="CVV"
                 placeholder="000"
                 keyboardType="numeric"
                 maxLength={3}
+                errors={formErrors.cvv}
               />
             </View>
           </View>
@@ -52,7 +78,7 @@ const AddCardBottomSheetView: React.FC<
             <AppButton variant="outlined">Cancelar</AppButton>
           </View>
           <View className="flex-1">
-            <AppButton>Salvar</AppButton>
+            <AppButton onPress={handleCreateCreditCart}>Salvar</AppButton>
           </View>
         </View>
       </View>

@@ -4,6 +4,9 @@ import { createElement } from "react";
 import SelectionModal, {
   SelectionModalProps,
 } from "../components/Modals/SelectionModal";
+import SuccessModal, {
+  SuccessModalParams,
+} from "../components/Modals/SuccessModal";
 import { useModalStore } from "../stores/modal-store";
 export type SelectionVariant = "primary" | "secondary" | "danger";
 export interface SelectionOptions {
@@ -24,5 +27,19 @@ export const useAppModal = () => {
     open(createElement(SelectionModal, { ...config } as SelectionModalProps));
   };
 
-  return { showSelection };
+  const showSuccess = (config: SuccessModalParams) => {
+    open(
+      createElement(SuccessModal, {
+        ...config,
+        onButtonPress: () => {
+          if (config.onButtonPress) {
+            config.onButtonPress();
+          }
+          close();
+        },
+      }),
+    );
+  };
+
+  return { showSelection, showSuccess };
 };

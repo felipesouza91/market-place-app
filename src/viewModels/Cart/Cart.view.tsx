@@ -10,9 +10,11 @@ import { useCartViewModel } from "./useCart.viewModel";
 const CartView: React.FC<ReturnType<typeof useCartViewModel>> = ({
   products,
   handleOpenCardBottomSheet,
+  creditCards,
+  loadingCreditCard,
 }) => {
   return (
-    <SafeAreaView>
+    <SafeAreaView className="flex-1">
       <FlatList
         contentContainerClassName="px-6"
         data={products}
@@ -22,7 +24,11 @@ const CartView: React.FC<ReturnType<typeof useCartViewModel>> = ({
         ListEmptyComponent={<EmptyList />}
         ListFooterComponent={() =>
           products.length > 0 ? (
-            <CartFooter openCardBottomSheet={handleOpenCardBottomSheet} />
+            <CartFooter
+              openCardBottomSheet={handleOpenCardBottomSheet}
+              creditCards={creditCards}
+              loadingCreditCard={loadingCreditCard}
+            />
           ) : null
         }
       />

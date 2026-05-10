@@ -1,7 +1,7 @@
 import { getCreditCard } from "@/shared/services/credit-card.service";
 import { useQuery } from "@tanstack/react-query";
 
-export const useGetCreditCards = () => {
+export const useGetCreditCardsQuery = () => {
   const query = useQuery({
     queryFn: getCreditCard,
     queryKey: ["credit-cards"],
