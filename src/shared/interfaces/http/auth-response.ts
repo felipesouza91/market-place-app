@@ -5,3 +5,7 @@ export interface AuthResponse {
   refreshToken: string;
   user: UserInterface;
 }
+
+export interface UpdateProfileResponse {
+  user: UserInterface;
+}

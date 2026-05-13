@@ -5,4 +5,6 @@ export interface UserInterface {
   avatarUrl: string;
   phone: string;
   createdAt: Date;
+  updatedAt?: Date;
+  deletedAt?: Date;
 }

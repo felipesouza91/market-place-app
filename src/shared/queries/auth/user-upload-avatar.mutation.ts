@@ -1,11 +1,15 @@
 import { uploadAvatar } from "@/shared/services/auth.service";
+import { useUserStore } from "@/shared/stores/use-store";
 import { useMutation } from "@tanstack/react-query";
 import { Toast } from "toastify-react-native";
 
 export const useUploadAvatarMutation = () => {
+  const { updateUser } = useUserStore();
   const mutation = useMutation({
     mutationFn: uploadAvatar,
-    onSuccess: (response) => {},
+    onSuccess: (response) => {
+      updateUser({ avatarUrl: response.url });
+    },
     onError: (error) => {
       Toast.error("Erro ao fazer upload da foto de perfil");
     },

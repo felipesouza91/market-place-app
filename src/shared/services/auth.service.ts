@@ -1,5 +1,9 @@
 import { getBaseUrl, marketPlaceApiClient } from "../api/market-place";
-import { AuthResponse } from "../interfaces/http/auth-response";
+import { UpdateProfileRequest } from "../interfaces/http/auth-request";
+import {
+  AuthResponse,
+  UpdateProfileResponse,
+} from "../interfaces/http/auth-response";
 import { LoginHttpParam } from "../interfaces/http/login";
 import { RegisterHttpParam } from "../interfaces/http/register";
 import { UploadAvatarResponse } from "../interfaces/http/upload-avatar";
@@ -33,5 +37,12 @@ export const uploadAvatar = async (avatarUri: string) => {
     { headers: { "Content-Type": "multipart/form-data" } },
   );
   data.url = `${getBaseUrl()}${data.url}`;
+  return data;
+};
+
+export const updateProfile = async (
+  requestData: UpdateProfileRequest,
+): Promise<UpdateProfileResponse> => {
+  const { data } = await marketPlaceApiClient.put("/user", requestData);
   return data;
 };

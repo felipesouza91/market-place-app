@@ -24,7 +24,18 @@ export const useAppModal = () => {
     message?: string;
     options: SelectionOptions[];
   }) => {
-    open(createElement(SelectionModal, { ...config } as SelectionModalProps));
+    open(
+      createElement(SelectionModal, {
+        ...config,
+        options: config.options.map((item) => ({
+          ...item,
+          onPress: () => {
+            item.onPress();
+            close();
+          },
+        })),
+      } as SelectionModalProps),
+    );
   };
 
   const showSuccess = (config: SuccessModalParams) => {

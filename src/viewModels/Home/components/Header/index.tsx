@@ -1,7 +1,8 @@
-import { getBaseUrl } from "@/shared/api/market-place";
+import { buildImageUrl } from "@/shared/helpers/buildImageUrl";
 import { useUserStore } from "@/shared/stores/use-store";
 import { colors } from "@/styles/colors";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 
@@ -9,11 +10,14 @@ const HomeHeader: React.FC = () => {
   const { user } = useUserStore();
   return (
     <View>
-      <TouchableOpacity className="flex-row items-center gap-6">
+      <TouchableOpacity
+        className="flex-row items-center gap-6"
+        onPress={() => router.push("/profile")}
+      >
         <View className="relative">
           {user?.avatarUrl ? (
             <Image
-              source={{ uri: `${getBaseUrl()}${user.avatarUrl}` }}
+              source={{ uri: buildImageUrl(user.avatarUrl) }}
               className="w-[56px] h-[56px] rounded-[12px] border-shape"
             />
           ) : (

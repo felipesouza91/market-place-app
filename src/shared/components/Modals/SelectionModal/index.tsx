@@ -19,7 +19,7 @@ const SelectionModal: React.FC<SelectionModalProps> = ({
     clsx(
       "w-full py-3 px-4 rounded-lg items-center justify-center flex-row mb-2 gap-2",
       {
-        "bg-dander": variant === "danger",
+        "bg-danger": variant === "danger",
         "bg-blue-dark": variant === "secondary",
         "bg-purple-base": variant === "primary",
       },
@@ -30,7 +30,7 @@ const SelectionModal: React.FC<SelectionModalProps> = ({
       <View className="items-center">
         <Text className="text-lg font-bold text-gray-900 mb-3">{title}</Text>
         {message && (
-          <Text className="text-base text-gray-600 mb-6 leading-6">
+          <Text className="text-base text-gray-600 mb-6 leading-6 text-center">
             {message}
           </Text>
         )}

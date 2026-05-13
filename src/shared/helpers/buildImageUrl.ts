@@ -6,6 +6,11 @@ export const buildImageUrl = (originalUrl: string) => {
   if (Constants.expoConfig?.extra?.isProduction) {
     return originalUrl;
   }
+
+  if (!originalUrl.includes("http://")) {
+    return getBaseUrl() + originalUrl;
+  }
+
   return Platform.select({
     android: originalUrl.replace("http://localhost:3001", getBaseUrl()!),
     ios: originalUrl,

@@ -1,8 +1,11 @@
 import { useCreateCreditCard } from "@/shared/queries/credit-cards/use-create-credit-card.mutation";
 import { useBottomSheetStore } from "@/shared/stores/bottomsheet-store";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { CreditCardFromData, creditCardSchema } from "./credit-card.schema";
+
+export type FocusedField = "number" | "name" | "cvv" | "expiry";
 
 const formatExpirationDateFromApi = (
   dateString: string,
@@ -25,7 +28,10 @@ const formatExpirationDateFromApi = (
 
 export const useAddCardBottomSheet = () => {
   const createCreditCardMutation = useCreateCreditCard();
+  const [focusedField, setFocusedField] = useState<FocusedField | undefined>();
   const { close: closeBottomSheet } = useBottomSheetStore();
+
+  const blurTimeOutRef = useRef<NodeJS.Timeout | null | number>(null);
   const {
     control,
     handleSubmit,
@@ -76,11 +82,38 @@ export const useAddCardBottomSheet = () => {
     return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
   };
 
+  const handleFieldFocus = (field: FocusedField) => {
+    if (blurTimeOutRef.current) {
+      clearTimeout(blurTimeOutRef.current);
+    }
+    setFocusedField(field);
+  };
+
+  const handleFieldBlur = () => {
+    blurTimeOutRef.current = setTimeout(() => {
+      setFocusedField(undefined);
+    }, 50);
+  };
+  const isFlipped = focusedField === "cvv";
+
+  const wathedValue = watch();
+
   return {
     control,
     formErrors,
+    isFlipped,
+    focusedField,
+    cardData: {
+      number: wathedValue.number,
+      name: wathedValue.titularName,
+      expiry: wathedValue.expirationDate,
+      cvv: wathedValue.cvv,
+    },
     handleCreateCreditCart,
     expirationDateMask,
     cardNumberMask,
+    handleFieldFocus,
+    handleFieldBlur,
+    closeBottomSheet,
   };
 };
