@@ -7,7 +7,6 @@ export const useSubmitOrder = () => {
   const mutation = useMutation({
     mutationFn: submitOrder,
     onSuccess: (response) => {
-      console.log(response);
       queryClient.invalidateQueries({ queryKey: ["orders"] });
     },
     onError: (error) => {

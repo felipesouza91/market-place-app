@@ -1,4 +1,6 @@
 import AppModal from "@/shared/components/AppModal";
+import { useNotifications } from "@/shared/hooks/useNotifications";
+import { useOneSignal } from "@/shared/hooks/useOneSignal";
 import "@/styles/global.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Stack } from "expo-router";
@@ -9,6 +11,8 @@ import ToastManager from "toastify-react-native";
 const queryClient = new QueryClient();
 
 const RootLayout: React.FC = () => {
+  useNotifications();
+  useOneSignal();
   return (
     <GestureHandlerRootView className="flex-1">
       <QueryClientProvider client={queryClient}>

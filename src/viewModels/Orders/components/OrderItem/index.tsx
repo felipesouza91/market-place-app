@@ -10,7 +10,6 @@ interface OrderItemParams {
 }
 
 const OrderItem: React.FC<OrderItemParams> = ({ order }) => {
-  console.log(order);
   return (
     <View className="flex-row items-center bg-white p-3 pl-0 mb-3 rounded-lg h-[89px]">
       <View className="p-1">

@@ -58,7 +58,7 @@ const RegisterView: React.FC<ReturnType<typeof useRegisterViewModel>> = ({
           control={control}
           name="email"
           label="E-mail"
-          placeholder="mail@exemple.com.br"
+          placeholder="email@exemple.com.br"
         />
         <AppInputController
           leftIcon="lock-closed-outline"

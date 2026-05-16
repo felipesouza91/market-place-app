@@ -1,14 +1,21 @@
 import { useProductCommentsInfiniteQuery } from "@/shared/queries/product/use-product-comments-infinite.query";
 import { useProductDetailQuery } from "@/shared/queries/product/use-product-detail.query";
+import { localNotificationService } from "@/shared/services/local-notification.service";
 import { useBottomSheetStore } from "@/shared/stores/bottomsheet-store";
 import { useCartStore } from "@/shared/stores/cart-store";
 import { useModalStore } from "@/shared/stores/modal-store";
 import { router } from "expo-router";
-import { createElement } from "react";
+import { createElement, useEffect } from "react";
 import AddToCardSuccessModal from "./components/AddToCardSuccessModal";
 import ReviewBottomSheet from "./components/ReviewBottomSheet";
 
-export const useProductViewMode = (productId: number) => {
+export const useProductViewMode = ({
+  productId,
+  openFeedbackBottomsheet,
+}: {
+  openFeedbackBottomsheet?: boolean;
+  productId: number;
+}) => {
   const {
     data: productDetail,
     isLoading,
@@ -69,6 +76,12 @@ export const useProductViewMode = (productId: number) => {
       image: productDetail.photo,
     });
 
+    localNotificationService.scheduleCardRemider({
+      productId: productDetail.id,
+      productName: productDetail.name,
+      delayInMinuts: 1,
+    });
+
     open(
       createElement(AddToCardSuccessModal, {
         productName: productDetail.name,
@@ -89,6 +102,12 @@ export const useProductViewMode = (productId: number) => {
       }),
     });
   };
+
+  useEffect(() => {
+    if (openFeedbackBottomsheet) {
+      handleOpenReview();
+    }
+  }, [productDetail, openFeedbackBottomsheet]);
 
   return {
     productDetail,

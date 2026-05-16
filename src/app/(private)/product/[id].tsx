@@ -4,8 +4,14 @@ import { useLocalSearchParams } from "expo-router";
 import React from "react";
 
 const Product: React.FC = () => {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const viewModelProps = useProductViewMode(Number(id));
+  const { id, openFeedbackBottomsheet } = useLocalSearchParams<{
+    id: string;
+    openFeedbackBottomsheet?: string;
+  }>();
+  const viewModelProps = useProductViewMode({
+    productId: Number(id),
+    openFeedbackBottomsheet: Boolean(openFeedbackBottomsheet),
+  });
   return <ProductView {...viewModelProps} />;
 };
 
