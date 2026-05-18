@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import React from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
+import FavoriteButton from "./components/FavoriteButton";
 
 interface HeaderParams {
   productDetails: ProductInterface;
@@ -15,14 +16,15 @@ interface HeaderParams {
 const Header: React.FC<HeaderParams> = ({ productDetails, onOpenReview }) => {
   return (
     <>
-      <View className="pb-5 items-start">
+      <View className="pb-5 flex-row justify-between items-center ">
         <TouchableOpacity
-          onPress={() => router.back()}
-          className="w-full justify-start flex-row items-center gap-3"
+          onPress={() => router.push("/home")}
+          className="justify-start flex-row items-center gap-3"
         >
           <Ionicons name="arrow-back" size={24} color={colors["purple-base"]} />
           <Text className="text-base text-purple-base ">Voltar</Text>
         </TouchableOpacity>
+        <FavoriteButton productId={productDetails.id} />
       </View>
       <View className="w-full rounded-lg  shadow-gray-500/30 bg-white">
         <Image

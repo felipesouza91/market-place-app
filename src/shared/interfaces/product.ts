@@ -42,3 +42,10 @@ export interface CommentUser {
     value: number;
   };
 }
+
+export interface FavoriteProduct {
+  id: number;
+  productId: number;
+  product: string;
+  createdAt: string;
+}

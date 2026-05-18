@@ -20,6 +20,7 @@ export const useNotifications = () => {
 
     const subscription = Notifications.addNotificationResponseReceivedListener(
       (response) => {
+        console.log(response);
         const deeplink = response.notification.request.content.data?.deeplink;
 
         if (deeplink && typeof deeplink === "string") {

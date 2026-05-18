@@ -1,4 +1,5 @@
 import { useImage } from "@/shared/hooks/useImage";
+import { useOneSignal } from "@/shared/hooks/useOneSignal";
 import { useRegisterMutation } from "@/shared/queries/auth/use-register.mutation";
 import { useUploadAvatarMutation } from "@/shared/queries/auth/user-upload-avatar.mutation";
 import { useUserStore } from "@/shared/stores/use-store";
@@ -9,6 +10,7 @@ import { useForm } from "react-hook-form";
 import { RegisterFormData, registerScheme } from "./register.scheme";
 
 export const useRegisterViewModel = () => {
+  const { playerId } = useOneSignal();
   const { updateUser, user } = useUserStore();
   const [avatarUri, setAvatarUri] = useState<string | null>();
   const { handleSelectImage } = useImage({
@@ -45,7 +47,10 @@ export const useRegisterViewModel = () => {
 
   const onSubmit = handleSubmit(async (data) => {
     const { confirmaPassword, ...registerData } = data;
-    await userRegisterMutation.mutateAsync(registerData);
+    await userRegisterMutation.mutateAsync({
+      ...registerData,
+      notificationToken: playerId,
+    });
   });
 
   return { control, onSubmit, errors, handleSelectAvatar, avatarUri };

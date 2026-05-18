@@ -4,4 +4,5 @@ export interface RegisterHttpParam {
   avatarUrl?: string;
   password: string;
   phone: string;
+  notificationToken?: string;
 }
